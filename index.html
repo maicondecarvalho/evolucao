@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evolução</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#15181d;--mut:#5d6572;--acc:#0b66e4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#191d24;--ink:#eef0f4;--mut:#9aa3b2;--acc:#5b9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+nav,.row{display:flex;gap:8px;margin-bottom:8px}
+nav button,.row>*{flex:1;min-width:0}
+button,select,input,.file{font:inherit;border:0;border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+button,.file{font-weight:600;cursor:pointer;text-align:center}
+.on,.pri{background:var(--acc);color:#fff}
+section{display:none}section.on{display:block;background:none;color:inherit}
+.stage{position:relative;width:fit-content;max-width:100%;margin:0 auto 8px;background:#000;border-radius:12px;overflow:hidden;min-width:220px;min-height:293px}
+.stage video{display:block;max-width:100%;max-height:52vh;max-height:52svh}
+.stage>svg,.stage>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage>img{object-fit:cover;opacity:.3}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:700;color:#fff;text-shadow:0 0 12px #000}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair figure{margin:0;text-align:center;font-size:13px;color:var(--mut)}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mut)}label input{width:100%;color:var(--ink);margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.item{background:var(--card);border-radius:10px;padding:8px 10px;margin-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.item button{background:var(--bg);padding:4px 10px}
+p,small{color:var(--mut)}small{display:block;margin-top:14px}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<main>
+<nav><button data-tab="foto" class="on">Foto</button><button data-tab="comp">Comparar</button><button data-tab="med">Medidas</button></nav>
+
+<section id="foto" class="on">
+<div class="row"><select id="pose"><option value="frente">Frente</option><option value="lado">Lado</option><option value="costas">Costas</option></select><button id="start" class="pri">Ligar câmera</button><button id="flip">Virar</button></div>
+<div class="stage"><video id="v" playsinline muted></video><img id="ghost" alt="" hidden>
+<svg viewBox="0 0 300 400" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"><line x1="150" y1="0" x2="150" y2="400"/><line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="375" x2="300" y2="375"/><ellipse cx="150" cy="58" rx="24" ry="28"/></svg>
+<div id="count"></div></div>
+<div class="row"><button id="shot" class="pri" disabled>Tirar em 10 s</button><label class="file">Da galeria<input type="file" id="imp" accept="image/*"></label></div>
+<div class="row"><label>Data da foto da galeria<input type="date" id="impdate"></label></div>
+<p id="msg">Cabeça na linha de cima, pés na de baixo. Use sempre o mesmo lugar, luz e distância.</p>
+</section>
+
+<section id="comp">
+<div class="row"><select id="cpose"><option value="frente">Frente</option><option value="lado">Lado</option><option value="costas">Costas</option></select></div>
+<div class="row"><select id="a" aria-label="Antes"></select><select id="b" aria-label="Depois"></select></div>
+<div class="pair"><figure><img id="ia" alt="Antes"><figcaption>Antes</figcaption></figure><figure><img id="ib" alt="Depois"><figcaption>Depois</figcaption></figure></div>
+<div class="row" style="margin-top:8px"><button id="board" class="pri">Salvar quadro para análise</button><button id="delp">Apagar foto “depois”</button></div>
+<p id="cmsg">O quadro junta frente, lado e costas das duas datas em uma imagem.</p>
+</section>
+
+<section id="med">
+<form id="form">
+<div class="grid">
+<label>Data<input type="date" name="data" required></label><label>Peso (kg)<input name="peso" inputmode="decimal" required></label>
+<label>Altura (cm)<input name="altura" inputmode="decimal"></label><label>Pescoço (cm)<input name="pescoco" inputmode="decimal"></label>
+<label>Cintura, no umbigo (cm)<input name="cintura" inputmode="decimal"></label><label>Peito (cm)<input name="peito" inputmode="decimal"></label>
+<label>Braço (cm)<input name="braco" inputmode="decimal"></label><label>Coxa (cm)<input name="coxa" inputmode="decimal"></label>
+</div>
+<div class="row"><button class="pri">Salvar medidas</button></div>
+</form>
+<p>A gordura é estimada pela fórmula da Marinha dos EUA (versão masculina): serve para ver a tendência, com erro de alguns pontos.</p>
+<div id="hist"></div>
+</section>
+
+<div class="row" style="margin-top:16px"><button id="exp">Fazer backup</button><label class="file">Restaurar<input type="file" id="res" accept=".json,application/json"></label></div>
+<small>Fotos e medidas ficam só neste aparelho, nada é enviado. Limpar os dados do navegador apaga tudo: faça backup de vez em quando.</small>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
